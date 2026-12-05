@@ -100,6 +100,7 @@ unzip -o shardkv.zip            # creates ~/shardkv
 ssh linux-085                   # the driver (bench + checks run here); any cluster machine works
 cd ~/shardkv
 ```
+Or clone the public repository instead of copying the zip: `git clone https://github.com/Maanav-1/shardkv.git ~/shardkv`.
 
 **Step 2. Enable passwordless ssh between cluster machines.** Do this once. The home directory is shared, so a single key works on every machine.
 ```bash
