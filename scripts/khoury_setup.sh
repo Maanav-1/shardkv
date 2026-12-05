@@ -102,7 +102,14 @@ echo
 echo "== ${#REACHABLE[@]} reachable host(s); base port $BASE_PORT (override with --base-port)"
 if [ ${#SERVER_HOSTS[@]} -lt 3 ]; then
   echo "Fewer than 3 usable server hosts: the replicas of a shard cannot be on different machines."
-  echo "Fix ssh (see the comment at the top of this script) or pass --hosts."
+  echo
+  echo "Most likely passwordless ssh between cluster machines is not set up yet. Run once:"
+  echo "  ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -N \"\" -f ~/.ssh/id_ed25519"
+  echo "  cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys"
+  echo "and run this script again (or pass --hosts with machines you can reach)."
+  echo
+  echo "No ssh at all? Run every experiment on this one machine instead (no ssh needed, ~6 min):"
+  echo "  bash scripts/experiments/run_all.sh config/local.conf results/local --quick"
   exit 1
 fi
 if [ ${#SERVER_HOSTS[@]} -lt "$SERVERS" ]; then
