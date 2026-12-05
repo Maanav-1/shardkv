@@ -29,12 +29,14 @@ Design details are in [docs/DESIGN.md](docs/DESIGN.md). The tool and file format
 Copy and paste these commands in order. They build the code on the Khoury cluster, deploy 9 servers on 9 different machines, and run all 9 experiments with their automatic correctness checks.
 
 ```bash
-# 1. Log in to a cluster machine. It becomes the "driver" that runs the load generator and the checks.
+# 1. Copy the zip to Khoury, unzip it, and log in to a cluster machine.
+#    That machine becomes the "driver" that runs the load generator and the checks.
+scp shardkv.zip <user>@login.khoury.northeastern.edu:~/     # from your own computer
 ssh <user>@login.khoury.northeastern.edu
+unzip -o shardkv.zip          # creates ~/shardkv
 ssh linux-085
 
-# 2. Get the code and build it (about 10 s, no warnings).
-git clone https://github.com/Maanav-1/shardkv.git ~/shardkv     # or: unzip shardkv.zip in ~
+# 2. Build the code (about 10 s, no warnings).
 cd ~/shardkv
 make -j4
 
@@ -91,7 +93,7 @@ bash scripts/cluster.sh config/khoury.conf wipe                  # clean up /tmp
 
 ---
 
-## 1. Repository layout
+## 1. Code layout
 
 ```
 Makefile                  builds everything into bin/
@@ -125,9 +127,10 @@ All of these are already on the Khoury Linux machines. The build was verified th
 
 **From scratch on the Khoury Linux cluster:**
 ```bash
+scp shardkv.zip <user>@login.khoury.northeastern.edu:~/     # from your own computer
 ssh <user>@login.khoury.northeastern.edu
+unzip -o shardkv.zip                            # creates ~/shardkv
 ssh linux-085                                   # any cluster machine (home dir is shared)
-git clone https://github.com/Maanav-1/shardkv.git ~/shardkv    # or: unzip shardkv.zip in ~
 cd ~/shardkv
 g++ --version                                   # g++ (GCC) 8.5.0 on Khoury
 make -j4                                        # compiles src/ into build/, links bin/
@@ -184,7 +187,6 @@ unzip -o shardkv.zip            # creates ~/shardkv
 ssh linux-085                   # the driver (bench + checks run here); any cluster machine works
 cd ~/shardkv
 ```
-Or clone the public repository instead of copying the zip: `git clone https://github.com/Maanav-1/shardkv.git ~/shardkv`.
 
 **Step 2. Enable passwordless ssh between cluster machines.** Do this once. The home directory is shared, so a single key works on every machine.
 ```bash

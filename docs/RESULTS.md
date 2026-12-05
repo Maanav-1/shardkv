@@ -89,5 +89,5 @@ Plot: `e9_bank.png`.
 
 ## Earlier runs (for reference)
 
-* **`results/khoury-quick/`** (kept locally, not in the repository): quick mode on the same cluster. 8 of 9 passed; e9 failed to start because the original default port, 51900, lies inside the Linux ephemeral port range and was briefly in use on one machine. The default base port was moved below 32768, and e9 then passed (`results/khoury-quick-e9` on the cluster).
-* **`results/wsl-quick/`** (kept locally, not in the repository): quick mode on a single WSL laptop, with all 9 servers sharing one disk. Everything passed, but throughput is limited by about 6.5 ms per fsync, so the shard count does not scale there.
+* **`results/khoury-quick/`** (kept locally, not included in the submission): quick mode on the same cluster. 8 of 9 passed; e9 failed to start because the original default port, 51900, lies inside the Linux ephemeral port range and was briefly in use on one machine. The default base port was moved below 32768, and e9 then passed (`results/khoury-quick-e9` on the cluster).
+* **`results/wsl-quick/`** (kept locally, not included in the submission): quick mode on a single WSL laptop, with all 9 servers sharing one disk. Everything passed, but throughput is limited by about 6.5 ms per fsync, so the shard count does not scale there.
