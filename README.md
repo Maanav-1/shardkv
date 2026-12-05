@@ -143,16 +143,16 @@ A clean build prints no warnings (`-Wall -Wextra`) and takes under a minute.
 ```bash
 make
 bash scripts/cluster.sh config/local.conf start     # 9 servers on 127.0.0.1:7100-7108
-bash scripts/cluster.sh config/local.conf status    # role/term/commit index of every node
+bash scripts/cluster.sh config/local.conf status    # role/term/commit index of every node (leaders appear within ~1 s)
 
 ./bin/shardkv_ctl --config config/local.conf put alice 100
 ./bin/shardkv_ctl --config config/local.conf put bob 100
 ./bin/shardkv_ctl --config config/local.conf get alice
 ./bin/shardkv_ctl --config config/local.conf append alice XYZ
-./bin/shardkv_ctl --config config/local.conf put acct-a 100
-./bin/shardkv_ctl --config config/local.conf put acct-b 100
-./bin/shardkv_ctl --config config/local.conf transfer acct-a acct-b 30   # 2PC transaction
-./bin/shardkv_ctl --config config/local.conf transfer acct-a acct-b 500  # ABORTED (not enough money)
+./bin/shardkv_ctl --config config/local.conf put carol 100
+./bin/shardkv_ctl --config config/local.conf put dave 100
+./bin/shardkv_ctl --config config/local.conf transfer carol dave 30    # COMMITTED (shards 1 -> 0): cross-shard 2PC
+./bin/shardkv_ctl --config config/local.conf transfer carol dave 500   # ABORTED (not enough money)
 
 # crash the leader of shard 0 and watch a new one take over
 L=$(./bin/shardkv_ctl --config config/local.conf leader --shard 0)
@@ -168,7 +168,7 @@ bash scripts/cluster.sh config/local.conf stop
 bash scripts/cluster.sh config/local.conf wipe                # delete data + logs
 ```
 
-To run all experiments quickly on one machine, use `bash scripts/experiments/run_all.sh config/local.conf results/local --quick`. It takes about 6 minutes.
+To run all experiments quickly on one machine, use `bash scripts/experiments/run_all.sh config/local.conf results/local --quick`. It takes about 5 minutes.
 
 ## 4. Running on the Khoury Linux cluster (distributed): line by line
 
@@ -189,29 +189,29 @@ Or clone the public repository instead of copying the zip: `git clone https://gi
 **Step 2. Enable passwordless ssh between cluster machines.** Do this once. The home directory is shared, so a single key works on every machine.
 ```bash
 ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519
-cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+grep -qFf ~/.ssh/id_ed25519.pub ~/.ssh/authorized_keys 2>/dev/null || cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 Alternative, with no key stored on Khoury: if your laptop's key already logs you in, forward it instead. Run `ssh-add` on the laptop, then use `ssh -A <user>@login.khoury.northeastern.edu` and `ssh -A linux-085`. The run must then stay attached to that ssh session (do not use `nohup` and log out).
 
-**Step 3. Build and check the hosts.** This compiles with `make`, tries ssh to `linux-075` … `linux-085` (the machines that exist as of Dec 2026), and prints a ready-to-run `gen_config` command that uses 9 reachable hosts other than the driver.
+**Step 3. Build, check the hosts and write the cluster config.**
 ```bash
-bash scripts/khoury_setup.sh
-```
-To use different machines, pass `--hosts "linux-071.khoury.northeastern.edu linux-072... "`.
-
-**Step 4. Generate the cluster config.** Paste the command that step 3 printed. It looks like this:
-```bash
-bash scripts/gen_config.sh --shards 3 --replicas 3 --base-port <P> \
-  --hosts "linux-075.khoury.northeastern.edu linux-076.khoury.northeastern.edu ... (9 hosts)" \
-  -o config/khoury.conf
+bash scripts/khoury_setup.sh -o config/khoury.conf
 cat config/khoury.conf
 ```
-* The default base port is `10000 + (uid % 200) * 100`. Each user gets 100 ports, and the range stays below the Linux ephemeral port range (32768–60999), so an outgoing connection can never take a server's port.
-* If a port is busy, choose another one with `--base-port`.
-* If fewer than 9 machines are free, list fewer hosts. Nodes are then placed round-robin, and the 3 replicas of a shard still go on 3 different hosts whenever at least 3 hosts are given.
+This one command:
+1. compiles with `make`;
+2. tries ssh to `linux-075` … `linux-085` (the machines that exist as of Dec 2026);
+3. writes a 3 shards × 3 replicas config that puts the servers on 9 reachable machines other than the driver.
 
-**Step 5. Start the cluster and try it.**
+Notes:
+* **Other machines:** pass `--hosts "<host1> <host2> ..."` to choose them yourself.
+* **Fewer than 9 reachable machines:** nodes share hosts round-robin. The 3 replicas of each shard still go on 3 different hosts whenever at least 3 are reachable.
+* **Default base port:** `10000 + (uid % 200) * 100`. Each user gets 100 ports, and the range stays below the Linux ephemeral port range (32768–60999), so an outgoing connection can never take a server's port.
+* **Port busy:** pass `--base-port P`.
+* **Without `-o`,** the script prints the equivalent `scripts/gen_config.sh` command instead of running it.
+
+**Step 4. Start the cluster and try it.**
 ```bash
 bash scripts/cluster.sh config/khoury.conf start
 bash scripts/cluster.sh config/khoury.conf status
@@ -220,7 +220,7 @@ bash scripts/cluster.sh config/khoury.conf status
 bash scripts/cluster.sh config/khoury.conf stop
 ```
 
-**Step 6. Run the whole evaluation.** Each experiment starts from a clean cluster.
+**Step 5. Run the whole evaluation.** Each experiment starts from a clean cluster.
 ```bash
 bash scripts/experiments/run_all.sh config/khoury.conf results/khoury           # full run, ~45 min
 bash scripts/experiments/run_all.sh config/khoury.conf results/khoury-quick --quick   # ~6 min smoke run
@@ -229,7 +229,7 @@ cat results/khoury/SUMMARY.md
 * The full run uses the settings from the project plan: 20 leader kills, 5 repeats per performance point (median reported), and so on.
 * To run in the background and log out safely: `nohup bash scripts/experiments/run_all.sh config/khoury.conf results/khoury > runall.log 2>&1 &`.
 
-**Step 7. Run a single experiment.** Each takes `CONFIG OUTDIR [--quick]`, plus the options in its header comment:
+**Step 6. Run a single experiment.** Each takes `CONFIG OUTDIR [--quick]`, plus the options in its header comment:
 ```bash
 bash scripts/experiments/e1_failover.sh        config/khoury.conf results/e1
 bash scripts/experiments/e2_replication.sh     config/khoury.conf results/e2
@@ -244,7 +244,7 @@ bash scripts/experiments/run_all.sh config/khoury.conf results/some --only "e1 e
 bash scripts/experiments/run_all.sh config/khoury.conf results/khoury --resume   # rerun only what did not PASS (e.g. after a dropped ssh session)
 ```
 
-**Step 8. Clean up.** Do this so no processes or files are left on shared machines.
+**Step 7. Clean up.** Do this so no processes or files are left on shared machines.
 ```bash
 bash scripts/cluster.sh config/khoury.conf stop
 bash scripts/cluster.sh config/khoury.conf wipe
@@ -272,7 +272,7 @@ Every experiment writes into its own directory:
 | e6 | No duplicates (G3) | Clients append unique tokens. Client requests are duplicated, the servers drop 30% of replies (forcing retries) and duplicate Raft messages, and leaders are killed. | `shardkv_check append`: every acknowledged token appears exactly once, in order |
 | e7 | Performance | 1 shard; 1–64 clients; 95% and 50% reads; 5 repeats. | Throughput (ops/s), median and p99 latency |
 | e8 | Scaling (G4) | 1, 2 and 3 shards; 8–128 clients. | Peak throughput per shard count |
-| e9 | Transactions (S1) | Bank workload: random cross-shard transfers between 10, 100 or 1000 accounts, with leader crashes during the run. | `shardkv_check bank`: total money never changes (periodic audits and a final one); abort rate and throughput per account count |
+| e9 | Transactions (S1) | Bank workload: random transfers between 10, 100 or 1000 accounts (about 70% cross-shard), with leader crashes during the run. | `shardkv_check bank`: total money never changes (periodic audits and a final one); abort rate and throughput per account count |
 
 ## 6. Tools reference
 
@@ -310,7 +310,7 @@ The server takes these parameters, set as `param` lines in the config:
 ## 7. Troubleshooting
 
 * **`cluster.sh start` times out:** the node's log tail is printed. Usual causes are a port already in use (pick another `--base-port`) or ssh not working (rerun `scripts/khoury_setup.sh`).
-* **`Permission denied (publickey)`:** redo step 2.
+* **`Permission denied (publickey)`:** redo the ssh key setup (grader step 3, or step 2 in §4).
 * **Leftover processes after an interrupted run:** run `bash scripts/cluster.sh CONFIG stop`. It only kills servers started with that config.
 * **Old data:** `bash scripts/cluster.sh CONFIG wipe` deletes `<data_root>/node*` and the logs on every host.
 * **No plots:** matplotlib is not installed. The `.txt`/`.csv` results are still produced. Plots can be made on any machine with matplotlib: `python3 scripts/analyze/<script>.py ...`.
