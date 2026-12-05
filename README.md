@@ -46,13 +46,26 @@ docs/                     DESIGN.md, TOOLS_SPEC.md
 
 ## 2. Build from scratch
 
-You need `g++` with C++11 support (any g++ ≥ 4.8), GNU `make` and `bash`. For analysis you need `python3`; `matplotlib` is optional and only used for plots. All of these are installed on the Khoury Linux machines.
+**Requirements:**
+* `g++` ≥ 5 with C++11, GNU `make` and `bash`. Nothing else needs to be installed.
+* For the analysis scripts: `python3` (3.6 or newer, standard library only). `matplotlib` is optional and only used for plots.
 
+All of these are already on the Khoury Linux machines. The build was verified there with GCC 8.5.0 and Python 3.6.8 on RHEL 8.
+
+**From scratch on the Khoury Linux cluster:**
 ```bash
-cd shardkv
-make            # builds bin/shardkv_server bin/shardkv_ctl bin/shardkv_bench bin/shardkv_check
-make clean      # removes build/ and bin/
+ssh <user>@login.khoury.northeastern.edu
+ssh linux-085                                   # any cluster machine (home dir is shared)
+git clone https://github.com/Maanav-1/shardkv.git ~/shardkv    # or: unzip shardkv.zip in ~
+cd ~/shardkv
+g++ --version                                   # g++ (GCC) 8.5.0 on Khoury
+make -j4                                        # compiles src/ into build/, links bin/
+ls bin/                                         # shardkv_bench  shardkv_check  shardkv_ctl  shardkv_server
 ```
+A clean build prints no warnings (`-Wall -Wextra`) and takes under a minute.
+
+* `make clean` removes `build/` and `bin/`.
+* The home directory is NFS-shared, so building once makes the binaries available on every cluster machine.
 
 ## 3. Quick start on one machine (a laptop, WSL, or a single Khoury host)
 
@@ -138,7 +151,7 @@ bash scripts/cluster.sh config/khoury.conf stop
 
 **Step 6. Run the whole evaluation.** Each experiment starts from a clean cluster.
 ```bash
-bash scripts/experiments/run_all.sh config/khoury.conf results/khoury           # full run, ~60 min
+bash scripts/experiments/run_all.sh config/khoury.conf results/khoury           # full run, ~45 min
 bash scripts/experiments/run_all.sh config/khoury.conf results/khoury-quick --quick   # ~6 min smoke run
 cat results/khoury/SUMMARY.md
 ```

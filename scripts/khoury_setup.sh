@@ -117,6 +117,6 @@ Suggested next steps (run from this machine, $(hostname -s 2>/dev/null || hostna
       -o config/khoury.conf
   bash scripts/cluster.sh config/khoury.conf start && bash scripts/cluster.sh config/khoury.conf status
   bash scripts/cluster.sh config/khoury.conf stop
-  bash scripts/experiments/run_all.sh config/khoury.conf results/khoury --quick   # ~15 min smoke run
-  bash scripts/experiments/run_all.sh config/khoury.conf results/khoury-full      # full run
+  bash scripts/experiments/run_all.sh config/khoury.conf results/khoury --quick   # ~6 min smoke run
+  bash scripts/experiments/run_all.sh config/khoury.conf results/khoury-full      # full run, ~45 min
 EOF
