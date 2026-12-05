@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Prepare a ShardKV run on the Khoury Linux cluster.
 #
-#   scripts/khoury_setup.sh [--hosts "h1 h2 ..."] [--base-port P] [--servers N] [--no-build]
+#   scripts/khoury_setup.sh [--hosts "h1 h2 ..."] [--base-port P] [--servers N] [--no-build] [-o CONFIG]
 #
 #  1. checks g++ (C++11) and builds with make (skip with --no-build)
 #  2. checks passwordless ssh to every host (default linux-075 .. linux-085
 #     .khoury.northeastern.edu) and that the project is visible there at the
 #     same path (shared NFS home directory)
-#  3. prints a ready-to-run gen_config command that puts the servers on the
-#     first N (default 9 = 3 shards x 3 replicas) reachable hosts other than this
-#     one, and the command to run all experiments from this machine.
+#  3. picks the first N (default 9 = 3 shards x 3 replicas) reachable hosts other
+#     than this one as servers. With -o CONFIG it writes the cluster config there
+#     (e.g. -o config/khoury.conf); otherwise it prints the gen_config command.
 #
 # Run it on the machine that will drive the experiments (the bench runs there),
 # ideally a cluster machine that is NOT one of the server hosts.
@@ -25,12 +25,14 @@ for i in $(seq 75 85); do HOSTS="$HOSTS linux-0$i.khoury.northeastern.edu"; done
 BASE_PORT=$((10000 + ($(id -u) % 200) * 100))
 SERVERS=9
 BUILD=1
+OUT_CONFIG=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --hosts) HOSTS="$2"; shift 2 ;;
     --base-port) BASE_PORT="$2"; shift 2 ;;
     --servers) SERVERS="$2"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
+    -o) OUT_CONFIG="$2"; shift 2 ;;
     -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
@@ -42,7 +44,7 @@ echo "== compiler"
 if ! command -v g++ >/dev/null; then echo "ERROR: g++ not found"; exit 1; fi
 g++ --version | head -n 1
 GXX_MAJOR=$(g++ -dumpversion | cut -d. -f1)
-if [ "$GXX_MAJOR" -lt 5 ]; then echo "WARNING: g++ $GXX_MAJOR is old; C++11 support needs g++ >= 4.8"; fi
+if [ "$GXX_MAJOR" -lt 5 ]; then echo "WARNING: g++ $GXX_MAJOR is old; the code needs g++ >= 5"; fi
 
 if [ "$BUILD" = 1 ]; then
   echo "== building (make -j4)"
@@ -106,6 +108,21 @@ fi
 if [ ${#SERVER_HOSTS[@]} -lt "$SERVERS" ]; then
   echo "NOTE: only ${#SERVER_HOSTS[@]} server hosts available (wanted $SERVERS); nodes will share hosts round-robin,"
   echo "      but the 3 replicas of each shard are still on 3 different machines."
+fi
+if [ -n "$OUT_CONFIG" ]; then
+  bash "$ROOT/scripts/gen_config.sh" --shards 3 --replicas 3 --base-port "$BASE_PORT" \
+    --hosts "${SERVER_HOSTS[*]}" -o "$OUT_CONFIG"
+  cat <<EOF
+
+Next steps (run from this machine, $(hostname -s 2>/dev/null || hostname), which drives the experiments):
+
+  cd $ROOT
+  bash scripts/cluster.sh $OUT_CONFIG start && bash scripts/cluster.sh $OUT_CONFIG status
+  bash scripts/cluster.sh $OUT_CONFIG stop
+  bash scripts/experiments/run_all.sh $OUT_CONFIG results/khoury --quick   # ~6 min smoke run
+  bash scripts/experiments/run_all.sh $OUT_CONFIG results/khoury-full      # full run, ~45 min
+EOF
+  exit 0
 fi
 cat <<EOF
 

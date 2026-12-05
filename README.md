@@ -24,6 +24,61 @@ Design details are in [docs/DESIGN.md](docs/DESIGN.md). The tool and file format
 
 ---
 
+## For graders: verify everything in about 10 minutes
+
+Copy and paste these commands in order. They build the code on the Khoury cluster, deploy 9 servers on 9 different machines, and run all 9 experiments with their automatic correctness checks.
+
+```bash
+# 1. Log in to a cluster machine. It becomes the "driver" that runs the load generator and the checks.
+ssh <user>@login.khoury.northeastern.edu
+ssh linux-085
+
+# 2. Get the code and build it (about 10 s, no warnings).
+git clone https://github.com/Maanav-1/shardkv.git ~/shardkv     # or: unzip shardkv.zip in ~
+cd ~/shardkv
+make -j4
+
+# 3. One-time setup: passwordless ssh between cluster machines.
+#    The home directory is shared, so one key works on every machine. Skip if you already have one.
+ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519
+grep -qFf ~/.ssh/id_ed25519.pub ~/.ssh/authorized_keys 2>/dev/null || cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+# 4. Check the cluster hosts and write the cluster config.
+#    9 reachable machines from linux-075 ... linux-085 become servers, excluding this one.
+bash scripts/khoury_setup.sh --no-build -o config/khoury.conf
+
+# 5. Run all 9 experiments (quick mode, about 6 minutes), then read the PASS/FAIL table.
+bash scripts/experiments/run_all.sh config/khoury.conf results/grader --quick
+cat results/grader/SUMMARY.md
+```
+
+**Expected result:** every row of `SUMMARY.md` says **PASS**. Each experiment's raw data, checker output and server logs are in `results/grader/<experiment>/`. For comparison, the full results are in `results/khoury-full/SUMMARY.md` and [docs/RESULTS.md](docs/RESULTS.md).
+
+**Optional runs:**
+* **Full evaluation** (20 leader kills, 5 repeats per performance point, about 45 minutes): drop `--quick`.
+* **A single experiment:** `bash scripts/experiments/e4_partition.sh config/khoury.conf results/e4`.
+
+**Trying the system by hand** (all commands are in §6):
+```bash
+bash scripts/cluster.sh config/khoury.conf start
+./bin/shardkv_ctl --config config/khoury.conf status              # who leads each shard
+./bin/shardkv_ctl --config config/khoury.conf put alice 100
+./bin/shardkv_ctl --config config/khoury.conf put bob 100
+./bin/shardkv_ctl --config config/khoury.conf transfer alice bob 30   # cross-shard transaction
+bash scripts/cluster.sh config/khoury.conf kill "$(./bin/shardkv_ctl --config config/khoury.conf leader --shard 0)"
+./bin/shardkv_ctl --config config/khoury.conf get alice          # still works with 2 of 3 replicas
+bash scripts/cluster.sh config/khoury.conf stop
+bash scripts/cluster.sh config/khoury.conf wipe                  # clean up /tmp on all machines
+```
+
+**If something goes wrong:**
+* **ssh errors:** redo step 3.
+* **Port already in use:** add `--base-port 15000` to step 4 (the default port is derived from your uid).
+* **A dropped ssh session stopped the run:** add `--resume` to step 5. Experiments that already passed are kept.
+
+---
+
 ## 1. Repository layout
 
 ```
