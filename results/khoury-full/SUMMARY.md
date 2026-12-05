@@ -1,5 +1,7 @@
 # ShardKV experiment summary
 
+> **Note:** this file was regenerated with `run_all.sh --resume` after the full run, which is why every row says "kept from an earlier run" and the total time shows 0 min. The full run was interrupted by a dropped ssh session after e1 and e2, e3-e9 were rerun with `--resume`, and e2 was rerun once more after a measurement fix (see `docs/RESULTS.md`). Real per-experiment timings are in `run_all-resume.log`. The `logs/` folders mentioned below (raw server logs) are not included in the submission because of their size.
+
 - date: 2026-12-04 19:01:43, driver host: linux-085.khoury.northeastern.edu, mode: full
 - config: config/khoury.conf (9 nodes on hosts: linux-075.khoury.northeastern.edu linux-076.khoury.northeastern.edu linux-077.khoury.northeastern.edu linux-078.khoury.northeastern.edu linux-079.khoury.northeastern.edu linux-080.khoury.northeastern.edu linux-081.khoury.northeastern.edu linux-082.khoury.northeastern.edu linux-083.khoury.northeastern.edu )
 - total time: 0 min

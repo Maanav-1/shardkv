@@ -81,7 +81,7 @@ bash scripts/cluster.sh config/khoury.conf start
 ./bin/shardkv_ctl --config config/khoury.conf put bob 100
 ./bin/shardkv_ctl --config config/khoury.conf transfer alice bob 30   # cross-shard transaction
 bash scripts/cluster.sh config/khoury.conf kill "$(./bin/shardkv_ctl --config config/khoury.conf leader --shard 0)"
-./bin/shardkv_ctl --config config/khoury.conf get alice          # still works with 2 of 3 replicas
+./bin/shardkv_ctl --config config/khoury.conf get bob            # 130: shard 0 still works with 2 of 3 replicas
 bash scripts/cluster.sh config/khoury.conf stop
 bash scripts/cluster.sh config/khoury.conf wipe                  # clean up /tmp on all machines
 ```
@@ -160,7 +160,7 @@ bash scripts/cluster.sh config/local.conf status    # role/term/commit index of 
 # crash the leader of shard 0 and watch a new one take over
 L=$(./bin/shardkv_ctl --config config/local.conf leader --shard 0)
 bash scripts/cluster.sh config/local.conf kill $L
-./bin/shardkv_ctl --config config/local.conf put alice 7      # still works (2 of 3 up)
+./bin/shardkv_ctl --config config/local.conf get dave         # 130: shard 0 still works (2 of 3 up)
 bash scripts/cluster.sh config/local.conf restart $L
 ./bin/shardkv_ctl --config config/local.conf checklogs        # all replicas applied identical logs
 
