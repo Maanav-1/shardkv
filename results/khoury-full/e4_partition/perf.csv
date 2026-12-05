@@ -1,0 +1,2 @@
+label,workload,shards,clients,read_ratio,value_size,duration_s,ops_ok,ops_failed,throughput,lat_mean_ms,lat_p50_ms,lat_p99_ms,lat_max_ms
+e4_partition,perf,3,8,0.500,100,15.00,137713,0,9180.3,0.869,0.776,1.244,1003.586

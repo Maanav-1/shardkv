@@ -1,0 +1,62 @@
+[18:56:06] e9_bank: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e9_bank quick=0 host=linux-085.khoury.northeastern.edu
+[18:56:06] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:56:11] bench bench-10: shardkv_bench --config khoury.conf --workload bank --accounts 10 --clients 16 --duration 20 --history /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-10.txt --summary /home/maanavchellani/shardkv/results/khoury-full/e9_bank/bank.csv --label e9 accounts=10
+[18:56:12] preload done (10 keys)
+[18:56:18] accounts=10: killing shard 2 leader node 6
+killed node(s) 6
+started node(s) 6 (khoury.conf)
+[18:56:25] accounts=10: killing shard 0 leader node 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[18:56:31] bench bench-10 finished (exit 0): bank: 16 clients, 20.0 s, 12202 committed, 60689 aborted (83.3%), 0 timeouts, 609.3 commits/s, p50 3.59 / p99 14.39 ms, cross-shard 70.8%, audits 1 ok / 0 failed (492 txns tried), final total 1000 after 1 tries (expected 1000)
+[18:56:31] check bank-10: PASS (PASS: bank /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-10.txt: 1 audits ok, 0 audits gave up, final total 1000, expected 1000)
+[18:56:32] check checklogs-10: PASS (shard 0: logs MATCH on 3 replicas (applied=146693 hash=f949ee07116f186c))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e9_bank/logs-10
+[18:56:33] check leaders-10: PASS (PASS: leaders: 5 leader events in 9 file(s), 5 (shard, term) pairs)
+[18:56:33] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:56:38] bench bench-100: shardkv_bench --config khoury.conf --workload bank --accounts 100 --clients 16 --duration 20 --history /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-100.txt --summary /home/maanavchellani/shardkv/results/khoury-full/e9_bank/bank.csv --label e9 accounts=100
+[18:56:39] preload done (100 keys)
+[18:56:45] accounts=100: killing shard 1 leader node 3
+killed node(s) 3
+started node(s) 3 (khoury.conf)
+[18:56:52] accounts=100: killing shard 1 leader node 5
+killed node(s) 5
+started node(s) 5 (khoury.conf)
+[18:56:58] bench bench-100 finished (exit 0): bank: 16 clients, 20.0 s, 49996 committed, 22879 aborted (31.4%), 0 timeouts, 2495.8 commits/s, p50 3.32 / p99 16.90 ms, cross-shard 67.3%, audits 1 ok / 0 failed (489 txns tried), final total 10000 after 1 tries (expected 10000)
+[18:56:58] check bank-100: PASS (PASS: bank /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-100.txt: 1 audits ok, 0 audits gave up, final total 10000, expected 10000)
+[18:56:59] check checklogs-100: PASS (shard 0: logs MATCH on 3 replicas (applied=123055 hash=36f3c456244ec7bc))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e9_bank/logs-100
+[18:57:00] check leaders-100: PASS (PASS: leaders: 5 leader events in 9 file(s), 5 (shard, term) pairs)
+[18:57:00] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:57:06] bench bench-1000: shardkv_bench --config khoury.conf --workload bank --accounts 1000 --clients 16 --duration 20 --history /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-1000.txt --summary /home/maanavchellani/shardkv/results/khoury-full/e9_bank/bank.csv --label e9 accounts=1000
+[18:57:06] preload done (1000 keys)
+[18:57:13] accounts=1000: killing shard 2 leader node 6
+killed node(s) 6
+started node(s) 6 (khoury.conf)
+[18:57:19] accounts=1000: killing shard 0 leader node 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[18:57:26] bench bench-1000 finished (exit 0): bank: 16 clients, 20.0 s, 63501 committed, 6398 aborted (9.2%), 0 timeouts, 3171.1 commits/s, p50 3.37 / p99 22.82 ms, cross-shard 66.6%, audits 1 ok / 0 failed (459 txns tried), final total 100000 after 1 tries (expected 100000)
+[18:57:26] check bank-1000: PASS (PASS: bank /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-1000.txt: 1 audits ok, 0 audits gave up, final total 100000, expected 100000)
+[18:57:26] check checklogs-1000: PASS (shard 0: logs MATCH on 3 replicas (applied=119102 hash=f2c91c9abc6849cc))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e9_bank/logs-1000
+[18:57:28] check leaders-1000: PASS (PASS: leaders: 5 leader events in 9 file(s), 5 (shard, term) pairs)
+BANK accounts=10 abort_rate=0.8326 commit_throughput=609 p99_ms=14.389
+BANK accounts=100 abort_rate=0.3139 commit_throughput=2496 p99_ms=16.898
+BANK accounts=1000 abort_rate=0.0915 commit_throughput=3171 p99_ms=22.822
+| label | accounts | clients | committed | aborted | timeouts | abort rate | commits/s | p50 ms | p99 ms | cross-shard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| e9 accounts=10 | 10 | 16 | 12202 | 60689 | 0 | 83.3% | 609 | 3.59 | 14.39 | 71% |
+| e9 accounts=100 | 100 | 16 | 49996 | 22879 | 0 | 31.4% | 2496 | 3.32 | 16.90 | 67% |
+| e9 accounts=1000 | 1000 | 16 | 63501 | 6398 | 0 | 9.2% | 3171 | 3.37 | 22.82 | 67% |
+matplotlib not installed; skipping plot
+[18:57:28] e9_bank: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e9_bank)

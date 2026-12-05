@@ -1,0 +1,56 @@
+[18:16:04] e3_durability: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e3_durability quick=0 host=linux-085.khoury.northeastern.edu
+[18:16:04] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:16:10] bench write: shardkv_bench --config khoury.conf --workload durability-write --clients 8 --keys 20 --duration 24 --history /home/maanavchellani/shardkv/results/khoury-full/e3_durability/history.txt
+[18:16:12] kill 3
+killed node(s) 3
+started node(s) 3 (khoury.conf)
+[18:16:13] restart 3
+[18:16:14] kill 5
+killed node(s) 5
+started node(s) 5 (khoury.conf)
+[18:16:15] restart 5
+[18:16:16] kill 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[18:16:17] restart 2
+[18:16:18] kill 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[18:16:20] restart 2
+[18:16:20] kill 6
+killed node(s) 6
+started node(s) 6 (khoury.conf)
+[18:16:22] restart 6
+[18:16:22] kill 4
+killed node(s) 4
+started node(s) 4 (khoury.conf)
+[18:16:24] restart 4
+[18:16:25] kill 4
+killed node(s) 4
+started node(s) 4 (khoury.conf)
+[18:16:26] restart 4
+[18:16:27] kill_shard0 0 1 2 
+killed node(s) 0 1 2
+started node(s) 0 1 2 (khoury.conf)
+[18:16:30] restart_shard0 0 1 2 
+[18:16:34] bench write finished (exit 0): durability-write: 8 clients, 24.0 s, 205739 ok, 0 failed, 8572.1 ops/s, latency mean 0.93 / p50 0.76 / p99 1.26 / max 2966.78 ms
+node 0 already running on linux-075.khoury.northeastern.edu
+node 1 already running on linux-076.khoury.northeastern.edu
+node 2 already running on linux-077.khoury.northeastern.edu
+node 3 already running on linux-078.khoury.northeastern.edu
+node 4 already running on linux-079.khoury.northeastern.edu
+node 5 already running on linux-080.khoury.northeastern.edu
+node 6 already running on linux-081.khoury.northeastern.edu
+node 7 already running on linux-082.khoury.northeastern.edu
+node 8 already running on linux-083.khoury.northeastern.edu
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:16:36] bench read: shardkv_bench --config khoury.conf --workload durability-read --history /home/maanavchellani/shardkv/results/khoury-full/e3_durability/history.txt
+[18:16:36] bench read finished (exit 0): durability-read: 160 keys, 160 read, 0 missing, 0 unreadable within 60 s
+[18:16:36] check durability: PASS (PASS: durability /home/maanavchellani/shardkv/results/khoury-full/e3_durability/history.txt: 160 keys, 205739 acknowledged writes, 160 final reads checked)
+[18:16:36] check checklogs: PASS (shard 0: logs MATCH on 3 replicas (applied=68199 hash=2d36e4be7cffa764))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e3_durability/logs
+[18:16:38] check leaders: PASS (PASS: leaders: 7 leader events in 9 file(s), 7 (shard, term) pairs)
+[18:16:38] e3_durability: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e3_durability)

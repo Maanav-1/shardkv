@@ -1,0 +1,37 @@
+[18:17:05] e5_linearizability: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e5_linearizability quick=0 host=linux-085.khoury.northeastern.edu
+[18:17:05] register key 'reg' lives on shard 1
+[18:17:05] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:17:10] bench register: shardkv_bench --config khoury.conf --workload register --clients 8 --duration 30 --history /home/maanavchellani/shardkv/results/khoury-full/e5_linearizability/history.txt
+[18:17:12] kill(shard 1 leader) node 3
+killed node(s) 3
+started node(s) 3 (khoury.conf)
+[18:17:14] restart node 3
+[18:17:15] partition(shard 1 leader) node 4
+[18:17:17] heal node all
+[18:17:18] kill(shard 1 leader) node 5
+killed node(s) 5
+started node(s) 5 (khoury.conf)
+[18:17:20] restart node 5
+[18:17:21] partition(shard 1 leader) node 4
+[18:17:23] heal node all
+[18:17:24] kill(shard 1 leader) node 5
+killed node(s) 5
+started node(s) 5 (khoury.conf)
+[18:17:25] restart node 5
+[18:17:26] partition(shard 1 leader) node 3
+[18:17:29] heal node all
+[18:17:30] kill(shard 1 leader) node 5
+killed node(s) 5
+started node(s) 5 (khoury.conf)
+[18:17:31] restart node 5
+[18:17:32] partition(shard 1 leader) node 3
+[18:17:34] heal node all
+[18:17:40] bench register finished (exit 0): register: 8 clients, 30.0 s, 238441 ok, 0 failed, 7947.8 ops/s, latency mean 1.00 / p50 0.79 / p99 1.28 / max 1011.08 ms
+[18:17:41] check register: PASS (PASS: register /home/maanavchellani/shardkv/results/khoury-full/e5_linearizability/history.txt: 208636 ok reads, 29805 writes (29805 ok) checked)
+[18:17:41] check checklogs: PASS (shard 0: logs MATCH on 3 replicas (applied=1 hash=0cd92cf54dc615e5))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e5_linearizability/logs
+[18:17:42] check leaders: PASS (PASS: leaders: 15 leader events in 9 file(s), 15 (shard, term) pairs)
+[18:17:42] e5_linearizability: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e5_linearizability)

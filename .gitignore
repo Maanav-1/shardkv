@@ -1,0 +1,14 @@
+# build output
+build/
+bin/
+# generated at run time
+config/generated/
+__pycache__/
+# local / scratch result runs (the full cluster run in results/khoury-full is kept)
+results/wsl-quick/
+results/khoury-quick/
+# bulky raw data: server logs, operation histories, per-run bench output
+results/**/logs*/
+results/**/history*.txt
+results/**/*.out
+results/**/*.console

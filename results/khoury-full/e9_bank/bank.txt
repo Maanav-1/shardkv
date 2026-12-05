@@ -1,0 +1,9 @@
+BANK accounts=10 abort_rate=0.8326 commit_throughput=609 p99_ms=14.389
+BANK accounts=100 abort_rate=0.3139 commit_throughput=2496 p99_ms=16.898
+BANK accounts=1000 abort_rate=0.0915 commit_throughput=3171 p99_ms=22.822
+| label | accounts | clients | committed | aborted | timeouts | abort rate | commits/s | p50 ms | p99 ms | cross-shard |
+|---|---|---|---|---|---|---|---|---|---|---|
+| e9 accounts=10 | 10 | 16 | 12202 | 60689 | 0 | 83.3% | 609 | 3.59 | 14.39 | 71% |
+| e9 accounts=100 | 100 | 16 | 49996 | 22879 | 0 | 31.4% | 2496 | 3.32 | 16.90 | 67% |
+| e9 accounts=1000 | 1000 | 16 | 63501 | 6398 | 0 | 9.2% | 3171 | 3.37 | 22.82 | 67% |
+matplotlib not installed; skipping plot

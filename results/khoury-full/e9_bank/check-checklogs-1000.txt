@@ -1,0 +1,3 @@
+shard 0: logs MATCH on 3 replicas (applied=119102 hash=f2c91c9abc6849cc)
+shard 1: logs MATCH on 3 replicas (applied=101666 hash=b393b7d53725ba86)
+shard 2: logs MATCH on 3 replicas (applied=86248 hash=22d8bbecf786fb11)

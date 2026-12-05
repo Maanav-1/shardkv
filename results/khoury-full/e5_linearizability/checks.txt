@@ -1,0 +1,3 @@
+register PASS
+checklogs PASS
+leaders PASS

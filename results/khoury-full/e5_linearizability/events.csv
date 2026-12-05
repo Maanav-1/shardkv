@@ -1,0 +1,17 @@
+time_ms,event,node
+1796426232601,kill(shard 1 leader),3
+1796426234351,restart,3
+1796426235361,partition(shard 1 leader),4
+1796426237381,heal,all
+1796426238391,kill(shard 1 leader),5
+1796426240181,restart,5
+1796426241191,partition(shard 1 leader),4
+1796426243211,heal,all
+1796426244221,kill(shard 1 leader),5
+1796426245971,restart,5
+1796426246991,partition(shard 1 leader),3
+1796426249011,heal,all
+1796426250021,kill(shard 1 leader),5
+1796426251771,restart,5
+1796426252781,partition(shard 1 leader),3
+1796426254811,heal,all

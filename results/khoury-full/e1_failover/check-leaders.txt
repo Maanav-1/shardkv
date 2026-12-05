@@ -1,0 +1,2 @@
+elections per shard: shard 0: 21, shard 1: 1, shard 2: 1
+PASS: leaders: 23 leader events in 9 file(s), 23 (shard, term) pairs

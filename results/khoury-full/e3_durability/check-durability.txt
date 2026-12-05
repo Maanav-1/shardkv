@@ -1,0 +1,1 @@
+PASS: durability /home/maanavchellani/shardkv/results/khoury-full/e3_durability/history.txt: 160 keys, 205739 acknowledged writes, 160 final reads checked

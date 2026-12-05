@@ -1,0 +1,1 @@
+PASS: append /home/maanavchellani/shardkv/results/khoury-full/e6_duplicates/history.txt: 68027 appends (68027 ok), 5 final values checked

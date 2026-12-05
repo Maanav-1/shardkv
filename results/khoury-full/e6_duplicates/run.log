@@ -1,0 +1,22 @@
+[18:17:44] e6_duplicates: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e6_duplicates quick=0 host=linux-085.khoury.northeastern.edu
+[18:17:44] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:17:49] fault --drop-reply 0.3 --dup 0.2 node all
+[18:17:49] bench append: shardkv_bench --config khoury.conf --workload append --clients 8 --keys 5 --dup 0.2 --duration 20 --history /home/maanavchellani/shardkv/results/khoury-full/e6_duplicates/history.txt
+[18:17:55] kill(shard 0 leader) node 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[18:17:58] restart+fault node 0
+[18:18:02] kill(shard 1 leader) node 3
+killed node(s) 3
+started node(s) 3 (khoury.conf)
+[18:18:04] restart+fault node 3
+[18:18:08] heal node all
+[18:18:09] bench append finished (exit 0): append: 8 clients, 20.0 s, 68027 ok, 0 failed, 3401.0 ops/s, latency mean 2.35 / p50 0.97 / p99 17.43 / max 1181.01 ms
+[18:18:10] check append: PASS (PASS: append /home/maanavchellani/shardkv/results/khoury-full/e6_duplicates/history.txt: 68027 appends (68027 ok), 5 final values checked)
+[18:18:10] check checklogs: PASS (shard 0: logs MATCH on 3 replicas (applied=44835 hash=7e010859e58b5728))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e6_duplicates/logs
+[18:18:11] check leaders: PASS (PASS: leaders: 5 leader events in 9 file(s), 5 (shard, term) pairs)
+[18:18:11] e6_duplicates: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e6_duplicates)

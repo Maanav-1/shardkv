@@ -1,0 +1,2 @@
+label,workload,shards,clients,read_ratio,value_size,duration_s,ops_ok,ops_failed,throughput,lat_mean_ms,lat_p50_ms,lat_p99_ms,lat_max_ms
+e1_failover,perf,3,16,0.500,100,126.00,1850456,0,14685.7,1.086,0.876,3.393,1196.880

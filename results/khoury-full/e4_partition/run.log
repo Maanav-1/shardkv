@@ -1,0 +1,30 @@
+[18:16:40] e4_partition: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e4_partition quick=0 host=linux-085.khoury.northeastern.edu
+[18:16:40] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[18:16:46] bench bench: shardkv_bench --config khoury.conf --workload perf --clients 8 --read-ratio 0.5 --duration 15 --timeline /home/maanavchellani/shardkv/results/khoury-full/e4_partition/timeline.csv --bucket-ms 100 --summary /home/maanavchellani/shardkv/results/khoury-full/e4_partition/perf.csv --label e4_partition
+[18:16:46] preload done (1000 keys)
+node 0 partitioned from its shard peers
+[18:16:51] partitioned shard-0 leader node 0 (term 1); commit before=17735 right after=17786
+[18:16:56] after 5s: node 0 role=candidate commit=17786; shard-0 leader now 2 (term 2)
+faults cleared
+[18:16:56] healed
+[18:17:01] bench bench finished (exit 0): perf: 8 clients, 15.0 s, 137713 ok, 0 failed, 9180.3 ops/s, latency mean 0.87 / p50 0.78 / p99 1.24 / max 1003.59 ms
+[18:17:01] check isolated_leader_commit_frozen: PASS (node 0 commit index right after partition=17786, 5s later=17786)
+[18:17:01] check majority_elected_new_leader: PASS (old leader 0 term 1, new leader 2 term 2)
+timeline bucket = 100 ms; first 1000 ms of each phase ignored
+| phase | length s | shard 0 ok/s | shard 0 failed/s | other shards ok/s |
+|---|---|---|---|---|
+| before | 3.0 | 3418 | 0 | 6996 |
+| partitioned | 5.1 | 3267 | 0 | 6590 |
+| healed | 4.5 | 3347 | 0 | 6744 |
+PHASE before shard_ok_per_s=3418 shard_failed_per_s=0 other_ok_per_s=6996
+PHASE partitioned shard_ok_per_s=3267 shard_failed_per_s=0 other_ok_per_s=6590
+PHASE healed shard_ok_per_s=3347 shard_failed_per_s=0 other_ok_per_s=6744
+matplotlib not installed; skipping plot
+[18:17:01] check shard0_writes_continue: PASS (shard 0 ok ops/s during partition (after the first 1 s): 3267)
+[18:17:01] check checklogs: PASS (shard 0: logs MATCH on 3 replicas (applied=45933 hash=7aad2d997efb7de3))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e4_partition/logs
+[18:17:03] check leaders: PASS (PASS: leaders: 5 leader events in 9 file(s), 5 (shard, term) pairs)
+[18:17:03] e4_partition: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e4_partition)

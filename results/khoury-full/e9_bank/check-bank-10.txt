@@ -1,0 +1,1 @@
+PASS: bank /home/maanavchellani/shardkv/results/khoury-full/e9_bank/history-10.txt: 1 audits ok, 0 audits gave up, final total 1000, expected 1000

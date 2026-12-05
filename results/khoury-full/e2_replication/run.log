@@ -1,0 +1,41 @@
+[19:00:49] e2_replication: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e2_replication quick=0 host=linux-085.khoury.northeastern.edu
+[19:00:49] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[19:00:55] bench bench: shardkv_bench --config khoury.conf --workload perf --clients 4 --read-ratio 0.5 --duration 43 --op-timeout-ms 500 --timeline /home/maanavchellani/shardkv/results/khoury-full/e2_replication/timeline.csv --bucket-ms 100 --summary /home/maanavchellani/shardkv/results/khoury-full/e2_replication/perf.csv --label e2_replication
+[19:00:55] preload done (1000 keys)
+[19:00:57] shard 0: leader 0, followers A=1 B=2
+[19:00:57] phase all_up starts
+killed node(s) 1
+[19:01:05] phase A_down starts
+killed node(s) 2
+[19:01:14] phase A_B_down starts
+[19:01:22] phase B_back starts
+started node(s) 2 (khoury.conf)
+[19:01:30] phase all_back starts
+started node(s) 1 (khoury.conf)
+[19:01:39] phase end starts
+[19:01:39] bench bench finished (exit 0): perf: 4 clients, 43.0 s, 192177 ok, 64 failed, 4469.2 ops/s, latency mean 0.72 / p50 0.68 / p99 1.13 / max 256.12 ms
+[19:01:39] check checklogs: PASS (shard 0: logs MATCH on 3 replicas (applied=63606 hash=7cb247f5904e3e53))
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e2_replication/logs
+[19:01:41] check leaders: PASS (PASS: leaders: 4 leader events in 9 file(s), 4 (shard, term) pairs)
+timeline bucket = 100 ms; first 300 ms of each phase ignored
+| phase | length s | shard 0 ok/s | shard 0 failed/s | other shards ok/s |
+|---|---|---|---|---|
+| all_up | 8.3 | 1823 | 0 | 3681 |
+| A_down | 8.3 | 1810 | 0 | 3685 |
+| A_B_down | 8.0 | 0 | 8 | 10 |
+| B_back | 8.6 | 1854 | 0 | 3815 |
+| all_back | 8.7 | 1804 | 0 | 3657 |
+PHASE all_up shard_ok_per_s=1823 shard_failed_per_s=0 other_ok_per_s=3681
+PHASE A_down shard_ok_per_s=1810 shard_failed_per_s=0 other_ok_per_s=3685
+PHASE A_B_down shard_ok_per_s=0 shard_failed_per_s=8 other_ok_per_s=10
+PHASE B_back shard_ok_per_s=1854 shard_failed_per_s=0 other_ok_per_s=3815
+PHASE all_back shard_ok_per_s=1804 shard_failed_per_s=0 other_ok_per_s=3657
+matplotlib not installed; skipping plot
+[19:01:41] check shard0_available_with_one_follower_down: PASS (shard 0 ok/s: all_up=1823 A_down=1810)
+[19:01:41] check shard0_unavailable_without_majority: PASS (shard 0 ok/s with A and B down: 0)
+[19:01:41] check other_shards_available: PASS (other shards ok/s with A and B down: 10)
+[19:01:41] check shard0_recovers: PASS (shard 0 ok/s after B restarted: 1854)
+[19:01:41] e2_replication: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e2_replication)

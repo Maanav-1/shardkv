@@ -1,0 +1,102 @@
+[17:18:59] e1_failover: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e1_failover quick=0 host=linux-085.khoury.northeastern.edu
+[17:18:59] fresh cluster: stop, wipe, start (khoury.conf)
+stopped all nodes of khoury.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury) of all nodes
+started node(s) 0 1 2 3 4 5 6 7 8 (khoury.conf)
+[17:19:05] bench bench: shardkv_bench --config khoury.conf --workload perf --clients 16 --read-ratio 0.5 --duration 126 --timeline /home/maanavchellani/shardkv/results/khoury-full/e1_failover/timeline.csv --bucket-ms 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e1_failover/perf.csv --label e1_failover
+[17:19:05] preload done (1000 keys)
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[17:19:10] kill 1/20: killed shard-0 leader node 0 at 1796422747393, restarted at 1796422749623, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:19:16] kill 2/20: killed shard-0 leader node 1 at 1796422753393, restarted at 1796422755613, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:19:22] kill 3/20: killed shard-0 leader node 2 at 1796422759383, restarted at 1796422761683, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:19:28] kill 4/20: killed shard-0 leader node 1 at 1796422765393, restarted at 1796422767633, new leader 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[17:19:34] kill 5/20: killed shard-0 leader node 0 at 1796422771383, restarted at 1796422773633, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:19:40] kill 6/20: killed shard-0 leader node 2 at 1796422777383, restarted at 1796422779613, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:19:46] kill 7/20: killed shard-0 leader node 1 at 1796422783393, restarted at 1796422785853, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:19:52] kill 8/20: killed shard-0 leader node 2 at 1796422789383, restarted at 1796422791613, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:19:59] kill 9/20: killed shard-0 leader node 1 at 1796422795393, restarted at 1796422797703, new leader 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[17:20:04] kill 10/20: killed shard-0 leader node 0 at 1796422801383, restarted at 1796422803653, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:20:10] kill 11/20: killed shard-0 leader node 2 at 1796422807383, restarted at 1796422809613, new leader 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[17:20:16] kill 12/20: killed shard-0 leader node 0 at 1796422813383, restarted at 1796422815653, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:20:22] kill 13/20: killed shard-0 leader node 2 at 1796422819383, restarted at 1796422821613, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:20:28] kill 14/20: killed shard-0 leader node 1 at 1796422825383, restarted at 1796422827633, new leader 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[17:20:34] kill 15/20: killed shard-0 leader node 0 at 1796422831393, restarted at 1796422833653, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:20:40] kill 16/20: killed shard-0 leader node 1 at 1796422837383, restarted at 1796422839623, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:20:46] kill 17/20: killed shard-0 leader node 2 at 1796422843383, restarted at 1796422845603, new leader 0
+killed node(s) 0
+started node(s) 0 (khoury.conf)
+[17:20:52] kill 18/20: killed shard-0 leader node 0 at 1796422849383, restarted at 1796422851623, new leader 2
+killed node(s) 2
+started node(s) 2 (khoury.conf)
+[17:20:58] kill 19/20: killed shard-0 leader node 2 at 1796422855383, restarted at 1796422857753, new leader 1
+killed node(s) 1
+started node(s) 1 (khoury.conf)
+[17:21:04] kill 20/20: killed shard-0 leader node 1 at 1796422861393, restarted at 1796422863623, new leader 0
+[17:21:11] bench bench finished (exit 0): perf: 16 clients, 126.0 s, 1850456 ok, 0 failed, 14685.7 ops/s, latency mean 1.09 / p50 0.88 / p99 3.39 / max 1196.88 ms
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e1_failover/logs
+[17:21:13] check leaders: PASS (PASS: leaders: 23 leader events in 9 file(s), 23 (shard, term) pairs)
+[17:21:13] check checklogs: PASS (shard 0: logs MATCH on 3 replicas (applied=611959 hash=5ed2ce59d471b697))
+timeline bucket = 10 ms, shard 0, 20 kills
+| kill | killed node | kill wall ms | failover gap ms | kill -> first success ms |
+|---|---|---|---|---|
+| 1 | 0 | 1796422747393 | 460 | 679 |
+| 2 | 1 | 1796422753393 | 260 | 479 |
+| 3 | 2 | 1796422759383 | 300 | 599 |
+| 4 | 1 | 1796422765393 | 280 | 519 |
+| 5 | 0 | 1796422771383 | 290 | 529 |
+| 6 | 2 | 1796422777383 | 220 | 439 |
+| 7 | 1 | 1796422783393 | 230 | 569 |
+| 8 | 2 | 1796422789383 | 200 | 419 |
+| 9 | 1 | 1796422795393 | 170 | 479 |
+| 10 | 0 | 1796422801383 | 240 | 499 |
+| 11 | 2 | 1796422807383 | 220 | 439 |
+| 12 | 0 | 1796422813383 | 180 | 419 |
+| 13 | 2 | 1796422819383 | 290 | 519 |
+| 14 | 1 | 1796422825383 | 170 | 409 |
+| 15 | 0 | 1796422831393 | 180 | 429 |
+| 16 | 1 | 1796422837383 | 270 | 499 |
+| 17 | 2 | 1796422843383 | 230 | 449 |
+| 18 | 0 | 1796422849383 | 250 | 489 |
+| 19 | 2 | 1796422855383 | 260 | 619 |
+| 20 | 1 | 1796422861393 | 170 | 389 |
+
+FAILOVER_N: 20
+FAILOVER_MEDIAN_MS: 235
+FAILOVER_P90_MS: 291
+FAILOVER_MAX_MS: 460
+FAILOVER_MIN_MS: 170
+matplotlib not installed; skipping plot
+[17:21:13] e1_failover: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e1_failover)

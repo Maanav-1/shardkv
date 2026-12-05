@@ -1,0 +1,7 @@
+time_ms,event,node
+1796426269907,fault --drop-reply 0.3 --dup 0.2,all
+1796426275582,kill(shard 0 leader),0
+1796426278872,restart+fault,0
+1796426282252,kill(shard 1 leader),3
+1796426284622,restart+fault,3
+1796426288932,heal,all

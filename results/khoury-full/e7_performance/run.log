@@ -1,0 +1,168 @@
+[18:18:13] e7_performance: config=/home/maanavchellani/shardkv/config/khoury.conf out=/home/maanavchellani/shardkv/results/khoury-full/e7_performance quick=0 host=linux-085.khoury.northeastern.edu
+wrote /home/maanavchellani/shardkv/config/generated/khoury-1shard.conf (1 shards x 3 replicas, 9 hosts, ports 21900..21902)
+[18:18:13] fresh cluster: stop, wipe, start (khoury-1shard.conf)
+stopped all nodes of khoury-1shard.conf
+wiped data dirs (/tmp/shardkv-maanavchellani/node*) and logs (/tmp/shardkv-maanavchellani-logs/khoury-1shard) of all nodes
+started node(s) 0 1 2 (khoury-1shard.conf)
+[18:18:17] bench bench-rr0.95-c1-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:18:27] bench bench-rr0.95-c1-r1 finished (exit 0): perf: 1 clients, 10.0 s, 15130 ok, 0 failed, 1513.0 ops/s, latency mean 0.66 / p50 0.65 / p99 0.91 / max 10.80 ms
+[18:18:27] bench bench-rr0.95-c1-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:18:38] bench bench-rr0.95-c1-r2 finished (exit 0): perf: 1 clients, 10.0 s, 14616 ok, 0 failed, 1461.6 ops/s, latency mean 0.68 / p50 0.67 / p99 0.94 / max 19.71 ms
+[18:18:38] bench bench-rr0.95-c1-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:18:49] bench bench-rr0.95-c1-r3 finished (exit 0): perf: 1 clients, 10.0 s, 14455 ok, 0 failed, 1445.5 ops/s, latency mean 0.69 / p50 0.66 / p99 1.20 / max 10.90 ms
+[18:18:49] bench bench-rr0.95-c1-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:19:00] bench bench-rr0.95-c1-r4 finished (exit 0): perf: 1 clients, 10.0 s, 14687 ok, 0 failed, 1468.7 ops/s, latency mean 0.68 / p50 0.67 / p99 0.97 / max 5.10 ms
+[18:19:00] bench bench-rr0.95-c1-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:19:10] bench bench-rr0.95-c1-r5 finished (exit 0): perf: 1 clients, 10.0 s, 14390 ok, 0 failed, 1439.0 ops/s, latency mean 0.69 / p50 0.69 / p99 0.88 / max 5.48 ms
+[18:19:10] bench bench-rr0.95-c2-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:19:21] bench bench-rr0.95-c2-r1 finished (exit 0): perf: 2 clients, 10.0 s, 28253 ok, 0 failed, 2825.3 ops/s, latency mean 0.71 / p50 0.69 / p99 0.99 / max 6.56 ms
+[18:19:21] bench bench-rr0.95-c2-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:19:31] bench bench-rr0.95-c2-r2 finished (exit 0): perf: 2 clients, 10.0 s, 27437 ok, 0 failed, 2743.7 ops/s, latency mean 0.73 / p50 0.72 / p99 1.01 / max 10.65 ms
+[18:19:31] bench bench-rr0.95-c2-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:19:41] bench bench-rr0.95-c2-r3 finished (exit 0): perf: 2 clients, 10.0 s, 28675 ok, 0 failed, 2867.5 ops/s, latency mean 0.70 / p50 0.68 / p99 0.98 / max 6.37 ms
+[18:19:41] bench bench-rr0.95-c2-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:19:52] bench bench-rr0.95-c2-r4 finished (exit 0): perf: 2 clients, 10.0 s, 27322 ok, 0 failed, 2732.2 ops/s, latency mean 0.73 / p50 0.72 / p99 0.98 / max 8.08 ms
+[18:19:52] bench bench-rr0.95-c2-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:20:02] bench bench-rr0.95-c2-r5 finished (exit 0): perf: 2 clients, 10.0 s, 27034 ok, 0 failed, 2703.4 ops/s, latency mean 0.74 / p50 0.72 / p99 1.04 / max 14.47 ms
+[18:20:02] bench bench-rr0.95-c4-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:20:12] bench bench-rr0.95-c4-r1 finished (exit 0): perf: 4 clients, 10.0 s, 51310 ok, 0 failed, 5131.0 ops/s, latency mean 0.78 / p50 0.76 / p99 1.14 / max 18.84 ms
+[18:20:12] bench bench-rr0.95-c4-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:20:23] bench bench-rr0.95-c4-r2 finished (exit 0): perf: 4 clients, 10.0 s, 48602 ok, 0 failed, 4860.2 ops/s, latency mean 0.82 / p50 0.80 / p99 1.18 / max 8.16 ms
+[18:20:23] bench bench-rr0.95-c4-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:20:33] bench bench-rr0.95-c4-r3 finished (exit 0): perf: 4 clients, 10.0 s, 52111 ok, 0 failed, 5211.1 ops/s, latency mean 0.77 / p50 0.74 / p99 1.20 / max 17.37 ms
+[18:20:33] bench bench-rr0.95-c4-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:20:43] bench bench-rr0.95-c4-r4 finished (exit 0): perf: 4 clients, 10.0 s, 50101 ok, 0 failed, 5010.1 ops/s, latency mean 0.80 / p50 0.78 / p99 1.17 / max 15.37 ms
+[18:20:43] bench bench-rr0.95-c4-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:20:53] bench bench-rr0.95-c4-r5 finished (exit 0): perf: 4 clients, 10.0 s, 51800 ok, 0 failed, 5180.0 ops/s, latency mean 0.77 / p50 0.76 / p99 1.14 / max 8.27 ms
+[18:20:53] bench bench-rr0.95-c8-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:21:03] bench bench-rr0.95-c8-r1 finished (exit 0): perf: 8 clients, 10.0 s, 87771 ok, 0 failed, 8777.1 ops/s, latency mean 0.91 / p50 0.87 / p99 1.45 / max 34.01 ms
+[18:21:03] bench bench-rr0.95-c8-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:21:14] bench bench-rr0.95-c8-r2 finished (exit 0): perf: 8 clients, 10.0 s, 85286 ok, 0 failed, 8527.7 ops/s, latency mean 0.94 / p50 0.91 / p99 1.44 / max 15.11 ms
+[18:21:14] bench bench-rr0.95-c8-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:21:24] bench bench-rr0.95-c8-r3 finished (exit 0): perf: 8 clients, 10.0 s, 86577 ok, 0 failed, 8657.7 ops/s, latency mean 0.92 / p50 0.90 / p99 1.40 / max 7.76 ms
+[18:21:24] bench bench-rr0.95-c8-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:21:34] bench bench-rr0.95-c8-r4 finished (exit 0): perf: 8 clients, 10.0 s, 92950 ok, 0 failed, 9295.0 ops/s, latency mean 0.86 / p50 0.84 / p99 1.31 / max 9.12 ms
+[18:21:34] bench bench-rr0.95-c8-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:21:44] bench bench-rr0.95-c8-r5 finished (exit 0): perf: 8 clients, 10.0 s, 88834 ok, 0 failed, 8883.4 ops/s, latency mean 0.90 / p50 0.90 / p99 1.30 / max 7.49 ms
+[18:21:44] bench bench-rr0.95-c16-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:21:54] bench bench-rr0.95-c16-r1 finished (exit 0): perf: 16 clients, 10.0 s, 150385 ok, 0 failed, 15037.0 ops/s, latency mean 1.06 / p50 1.01 / p99 1.69 / max 70.08 ms
+[18:21:54] bench bench-rr0.95-c16-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:22:04] bench bench-rr0.95-c16-r2 finished (exit 0): perf: 16 clients, 10.0 s, 140182 ok, 0 failed, 14016.8 ops/s, latency mean 1.14 / p50 1.09 / p99 1.91 / max 15.91 ms
+[18:22:04] bench bench-rr0.95-c16-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:22:14] bench bench-rr0.95-c16-r3 finished (exit 0): perf: 16 clients, 10.0 s, 139007 ok, 0 failed, 13899.3 ops/s, latency mean 1.15 / p50 1.10 / p99 1.89 / max 12.12 ms
+[18:22:14] bench bench-rr0.95-c16-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:22:24] bench bench-rr0.95-c16-r4 finished (exit 0): perf: 16 clients, 10.0 s, 153459 ok, 0 failed, 15344.4 ops/s, latency mean 1.04 / p50 1.00 / p99 1.64 / max 14.12 ms
+[18:22:24] bench bench-rr0.95-c16-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:22:34] bench bench-rr0.95-c16-r5 finished (exit 0): perf: 16 clients, 10.0 s, 151121 ok, 0 failed, 15112.1 ops/s, latency mean 1.06 / p50 1.01 / p99 1.71 / max 12.21 ms
+[18:22:35] bench bench-rr0.95-c32-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:22:45] bench bench-rr0.95-c32-r1 finished (exit 0): perf: 32 clients, 10.0 s, 157003 ok, 0 failed, 15697.2 ops/s, latency mean 2.04 / p50 1.93 / p99 4.17 / max 13.52 ms
+[18:22:45] bench bench-rr0.95-c32-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:22:55] bench bench-rr0.95-c32-r2 finished (exit 0): perf: 32 clients, 10.0 s, 164633 ok, 0 failed, 16460.0 ops/s, latency mean 1.94 / p50 1.84 / p99 3.93 / max 15.62 ms
+[18:22:55] bench bench-rr0.95-c32-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:23:05] bench bench-rr0.95-c32-r3 finished (exit 0): perf: 32 clients, 10.0 s, 172241 ok, 0 failed, 17222.4 ops/s, latency mean 1.86 / p50 1.71 / p99 3.79 / max 144.09 ms
+[18:23:05] bench bench-rr0.95-c32-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:23:15] bench bench-rr0.95-c32-r4 finished (exit 0): perf: 32 clients, 10.0 s, 189095 ok, 0 failed, 18905.7 ops/s, latency mean 1.69 / p50 1.58 / p99 3.59 / max 16.58 ms
+[18:23:15] bench bench-rr0.95-c32-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:23:25] bench bench-rr0.95-c32-r5 finished (exit 0): perf: 32 clients, 10.0 s, 159843 ok, 0 failed, 15981.1 ops/s, latency mean 2.00 / p50 1.89 / p99 4.11 / max 17.20 ms
+[18:23:25] bench bench-rr0.95-c64-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:23:35] bench bench-rr0.95-c64-r1 finished (exit 0): perf: 64 clients, 10.0 s, 170823 ok, 0 failed, 17073.8 ops/s, latency mean 3.74 / p50 3.59 / p99 7.79 / max 23.00 ms
+[18:23:35] bench bench-rr0.95-c64-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:23:45] bench bench-rr0.95-c64-r2 finished (exit 0): perf: 64 clients, 10.0 s, 161026 ok, 0 failed, 16094.6 ops/s, latency mean 3.97 / p50 3.79 / p99 8.52 / max 34.52 ms
+[18:23:45] bench bench-rr0.95-c64-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:23:55] bench bench-rr0.95-c64-r3 finished (exit 0): perf: 64 clients, 10.0 s, 160343 ok, 0 failed, 16027.9 ops/s, latency mean 3.99 / p50 3.67 / p99 11.40 / max 65.04 ms
+[18:23:55] bench bench-rr0.95-c64-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:24:05] bench bench-rr0.95-c64-r4 finished (exit 0): perf: 64 clients, 10.0 s, 166447 ok, 0 failed, 16638.0 ops/s, latency mean 3.84 / p50 3.65 / p99 8.77 / max 49.94 ms
+[18:24:05] bench bench-rr0.95-c64-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.95 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:24:16] bench bench-rr0.95-c64-r5 finished (exit 0): perf: 64 clients, 10.0 s, 149260 ok, 0 failed, 14918.5 ops/s, latency mean 4.29 / p50 4.11 / p99 8.96 / max 24.14 ms
+[18:24:16] bench bench-rr0.5-c1-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:24:26] bench bench-rr0.5-c1-r1 finished (exit 0): perf: 1 clients, 10.0 s, 14024 ok, 0 failed, 1402.4 ops/s, latency mean 0.71 / p50 0.69 / p99 1.16 / max 9.19 ms
+[18:24:26] bench bench-rr0.5-c1-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:24:37] bench bench-rr0.5-c1-r2 finished (exit 0): perf: 1 clients, 10.0 s, 11933 ok, 0 failed, 1193.3 ops/s, latency mean 0.83 / p50 0.76 / p99 1.67 / max 8.18 ms
+[18:24:37] bench bench-rr0.5-c1-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:24:48] bench bench-rr0.5-c1-r3 finished (exit 0): perf: 1 clients, 10.0 s, 10930 ok, 0 failed, 1092.9 ops/s, latency mean 0.91 / p50 0.82 / p99 1.97 / max 9.48 ms
+[18:24:48] bench bench-rr0.5-c1-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:24:59] bench bench-rr0.5-c1-r4 finished (exit 0): perf: 1 clients, 10.0 s, 12095 ok, 0 failed, 1209.4 ops/s, latency mean 0.82 / p50 0.72 / p99 1.93 / max 13.19 ms
+[18:24:59] bench bench-rr0.5-c1-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 1 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:25:10] bench bench-rr0.5-c1-r5 finished (exit 0): perf: 1 clients, 10.0 s, 11661 ok, 0 failed, 1166.1 ops/s, latency mean 0.85 / p50 0.76 / p99 1.80 / max 8.46 ms
+[18:25:10] bench bench-rr0.5-c2-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:25:20] bench bench-rr0.5-c2-r1 finished (exit 0): perf: 2 clients, 10.0 s, 21104 ok, 0 failed, 2110.4 ops/s, latency mean 0.94 / p50 0.88 / p99 2.01 / max 11.90 ms
+[18:25:20] bench bench-rr0.5-c2-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:25:31] bench bench-rr0.5-c2-r2 finished (exit 0): perf: 2 clients, 10.0 s, 21502 ok, 0 failed, 2150.2 ops/s, latency mean 0.93 / p50 0.86 / p99 1.91 / max 5.45 ms
+[18:25:31] bench bench-rr0.5-c2-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:25:41] bench bench-rr0.5-c2-r3 finished (exit 0): perf: 2 clients, 10.0 s, 21186 ok, 0 failed, 2118.6 ops/s, latency mean 0.94 / p50 0.78 / p99 2.62 / max 8.99 ms
+[18:25:41] bench bench-rr0.5-c2-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:25:52] bench bench-rr0.5-c2-r4 finished (exit 0): perf: 2 clients, 10.0 s, 17383 ok, 0 failed, 1738.3 ops/s, latency mean 1.15 / p50 1.03 / p99 2.81 / max 7.42 ms
+[18:25:52] bench bench-rr0.5-c2-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 2 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:26:02] bench bench-rr0.5-c2-r5 finished (exit 0): perf: 2 clients, 10.0 s, 16178 ok, 0 failed, 1617.6 ops/s, latency mean 1.23 / p50 0.96 / p99 3.52 / max 6.54 ms
+[18:26:02] bench bench-rr0.5-c4-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:26:13] bench bench-rr0.5-c4-r1 finished (exit 0): perf: 4 clients, 10.0 s, 30627 ok, 0 failed, 3062.4 ops/s, latency mean 1.30 / p50 0.92 / p99 4.38 / max 18.36 ms
+[18:26:13] bench bench-rr0.5-c4-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:26:23] bench bench-rr0.5-c4-r2 finished (exit 0): perf: 4 clients, 10.0 s, 39542 ok, 0 failed, 3954.2 ops/s, latency mean 1.01 / p50 0.92 / p99 2.89 / max 12.79 ms
+[18:26:23] bench bench-rr0.5-c4-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:26:33] bench bench-rr0.5-c4-r3 finished (exit 0): perf: 4 clients, 10.0 s, 38130 ok, 0 failed, 3813.0 ops/s, latency mean 1.05 / p50 0.89 / p99 2.89 / max 10.03 ms
+[18:26:33] bench bench-rr0.5-c4-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:26:44] bench bench-rr0.5-c4-r4 finished (exit 0): perf: 4 clients, 10.0 s, 41992 ok, 0 failed, 4198.8 ops/s, latency mean 0.95 / p50 0.86 / p99 2.01 / max 5.80 ms
+[18:26:44] bench bench-rr0.5-c4-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 4 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:26:54] bench bench-rr0.5-c4-r5 finished (exit 0): perf: 4 clients, 10.0 s, 35135 ok, 0 failed, 3513.5 ops/s, latency mean 1.14 / p50 0.90 / p99 3.90 / max 23.19 ms
+[18:26:54] bench bench-rr0.5-c8-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:27:04] bench bench-rr0.5-c8-r1 finished (exit 0): perf: 8 clients, 10.0 s, 87277 ok, 0 failed, 8727.7 ops/s, latency mean 0.91 / p50 0.88 / p99 1.70 / max 14.43 ms
+[18:27:04] bench bench-rr0.5-c8-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:27:14] bench bench-rr0.5-c8-r2 finished (exit 0): perf: 8 clients, 10.0 s, 90293 ok, 0 failed, 9029.3 ops/s, latency mean 0.88 / p50 0.85 / p99 1.43 / max 11.46 ms
+[18:27:14] bench bench-rr0.5-c8-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:27:24] bench bench-rr0.5-c8-r3 finished (exit 0): perf: 8 clients, 10.0 s, 83387 ok, 0 failed, 8338.7 ops/s, latency mean 0.96 / p50 0.94 / p99 1.47 / max 9.73 ms
+[18:27:24] bench bench-rr0.5-c8-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:27:35] bench bench-rr0.5-c8-r4 finished (exit 0): perf: 8 clients, 10.0 s, 96742 ok, 0 failed, 9674.2 ops/s, latency mean 0.82 / p50 0.80 / p99 1.30 / max 10.29 ms
+[18:27:35] bench bench-rr0.5-c8-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 8 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:27:45] bench bench-rr0.5-c8-r5 finished (exit 0): perf: 8 clients, 10.0 s, 103577 ok, 0 failed, 10357.7 ops/s, latency mean 0.77 / p50 0.75 / p99 1.15 / max 8.18 ms
+[18:27:45] bench bench-rr0.5-c16-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:27:55] bench bench-rr0.5-c16-r1 finished (exit 0): perf: 16 clients, 10.0 s, 147278 ok, 0 failed, 14726.3 ops/s, latency mean 1.08 / p50 1.02 / p99 1.69 / max 273.21 ms
+[18:27:55] bench bench-rr0.5-c16-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:28:05] bench bench-rr0.5-c16-r2 finished (exit 0): perf: 16 clients, 10.0 s, 152073 ok, 0 failed, 15205.8 ops/s, latency mean 1.05 / p50 1.01 / p99 1.72 / max 12.92 ms
+[18:28:05] bench bench-rr0.5-c16-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:28:15] bench bench-rr0.5-c16-r3 finished (exit 0): perf: 16 clients, 10.0 s, 152229 ok, 0 failed, 15221.4 ops/s, latency mean 1.05 / p50 1.01 / p99 1.71 / max 11.18 ms
+[18:28:15] bench bench-rr0.5-c16-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:28:25] bench bench-rr0.5-c16-r4 finished (exit 0): perf: 16 clients, 10.0 s, 154632 ok, 0 failed, 15461.7 ops/s, latency mean 1.03 / p50 0.99 / p99 1.67 / max 13.60 ms
+[18:28:25] bench bench-rr0.5-c16-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 16 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:28:35] bench bench-rr0.5-c16-r5 finished (exit 0): perf: 16 clients, 10.0 s, 152066 ok, 0 failed, 15205.1 ops/s, latency mean 1.05 / p50 1.01 / p99 1.75 / max 14.94 ms
+[18:28:35] bench bench-rr0.5-c32-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:28:45] bench bench-rr0.5-c32-r1 finished (exit 0): perf: 32 clients, 10.0 s, 183398 ok, 0 failed, 18336.1 ops/s, latency mean 1.74 / p50 1.65 / p99 3.53 / max 22.31 ms
+[18:28:45] bench bench-rr0.5-c32-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:28:55] bench bench-rr0.5-c32-r2 finished (exit 0): perf: 32 clients, 10.0 s, 208505 ok, 0 failed, 20846.3 ops/s, latency mean 1.53 / p50 1.45 / p99 3.06 / max 13.71 ms
+[18:28:55] bench bench-rr0.5-c32-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:29:05] bench bench-rr0.5-c32-r3 finished (exit 0): perf: 32 clients, 10.0 s, 177783 ok, 0 failed, 17774.7 ops/s, latency mean 1.80 / p50 1.71 / p99 3.61 / max 15.77 ms
+[18:29:05] bench bench-rr0.5-c32-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:29:16] bench bench-rr0.5-c32-r4 finished (exit 0): perf: 32 clients, 10.0 s, 169863 ok, 0 failed, 16982.9 ops/s, latency mean 1.88 / p50 1.78 / p99 3.81 / max 15.17 ms
+[18:29:16] bench bench-rr0.5-c32-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 32 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:29:26] bench bench-rr0.5-c32-r5 finished (exit 0): perf: 32 clients, 10.0 s, 171798 ok, 0 failed, 17176.4 ops/s, latency mean 1.86 / p50 1.77 / p99 3.73 / max 15.51 ms
+[18:29:26] bench bench-rr0.5-c64-r1: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=1
+[18:29:36] bench bench-rr0.5-c64-r1 finished (exit 0): perf: 64 clients, 10.0 s, 177546 ok, 0 failed, 17749.3 ops/s, latency mean 3.60 / p50 3.48 / p99 7.05 / max 17.38 ms
+[18:29:36] bench bench-rr0.5-c64-r2: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=2
+[18:29:46] bench bench-rr0.5-c64-r2 finished (exit 0): perf: 64 clients, 10.0 s, 165729 ok, 0 failed, 16566.3 ops/s, latency mean 3.86 / p50 3.71 / p99 7.99 / max 19.20 ms
+[18:29:46] bench bench-rr0.5-c64-r3: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=3
+[18:29:56] bench bench-rr0.5-c64-r3 finished (exit 0): perf: 64 clients, 10.0 s, 158783 ok, 0 failed, 15873.5 ops/s, latency mean 4.03 / p50 3.91 / p99 7.63 / max 29.16 ms
+[18:29:56] bench bench-rr0.5-c64-r4: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=4
+[18:30:06] bench bench-rr0.5-c64-r4 finished (exit 0): perf: 64 clients, 10.0 s, 185151 ok, 0 failed, 18507.7 ops/s, latency mean 3.45 / p50 3.24 / p99 8.91 / max 31.90 ms
+[18:30:06] bench bench-rr0.5-c64-r5: shardkv_bench --config khoury-1shard.conf --workload perf --clients 64 --read-ratio 0.5 --duration 10 --summary /home/maanavchellani/shardkv/results/khoury-full/e7_performance/perf.csv --label e7 rep=5
+[18:30:16] bench bench-rr0.5-c64-r5 finished (exit 0): perf: 64 clients, 10.0 s, 184293 ok, 0 failed, 18421.9 ops/s, latency mean 3.47 / p50 3.31 / p99 7.45 / max 26.71 ms
+collected logs into /home/maanavchellani/shardkv/results/khoury-full/e7_performance/logs
+| shards | read ratio | clients | repeats | median ops/s | min-max ops/s | p50 ms | p99 ms | failed ops |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0.50 | 1 | 5 | 1193 | 1093-1402 | 0.76 | 1.80 | 0 |
+| 1 | 0.50 | 2 | 5 | 2110 | 1618-2150 | 0.88 | 2.62 | 0 |
+| 1 | 0.50 | 4 | 5 | 3813 | 3062-4199 | 0.90 | 2.89 | 0 |
+| 1 | 0.50 | 8 | 5 | 9029 | 8339-10358 | 0.85 | 1.43 | 0 |
+| 1 | 0.50 | 16 | 5 | 15206 | 14726-15462 | 1.01 | 1.71 | 0 |
+| 1 | 0.50 | 32 | 5 | 17775 | 16983-20846 | 1.71 | 3.61 | 0 |
+| 1 | 0.50 | 64 | 5 | 17749 | 15874-18508 | 3.48 | 7.63 | 0 |
+| 1 | 0.95 | 1 | 5 | 1462 | 1439-1513 | 0.67 | 0.94 | 0 |
+| 1 | 0.95 | 2 | 5 | 2744 | 2703-2868 | 0.72 | 0.99 | 0 |
+| 1 | 0.95 | 4 | 5 | 5131 | 4860-5211 | 0.76 | 1.17 | 0 |
+| 1 | 0.95 | 8 | 5 | 8777 | 8528-9295 | 0.90 | 1.40 | 0 |
+| 1 | 0.95 | 16 | 5 | 15037 | 13899-15344 | 1.01 | 1.71 | 0 |
+| 1 | 0.95 | 32 | 5 | 16460 | 15697-18906 | 1.84 | 3.93 | 0 |
+| 1 | 0.95 | 64 | 5 | 16095 | 14918-17074 | 3.67 | 8.77 | 0 |
+PEAK shards=1 read_ratio=0.50 throughput=17775 clients=32 p50_ms=1.71 p99_ms=3.61
+PEAK shards=1 read_ratio=0.95 throughput=16460 clients=32 p50_ms=1.84 p99_ms=3.93
+matplotlib not installed; skipping plot
+[18:30:17] check bench_runs: PASS (0 failed bench runs)
+[18:30:17] e7_performance: PASS (results in /home/maanavchellani/shardkv/results/khoury-full/e7_performance)

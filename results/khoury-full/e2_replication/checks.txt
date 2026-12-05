@@ -1,0 +1,6 @@
+checklogs PASS
+leaders PASS
+shard0_available_with_one_follower_down PASS
+shard0_unavailable_without_majority PASS
+other_shards_available PASS
+shard0_recovers PASS

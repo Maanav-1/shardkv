@@ -1,0 +1,10 @@
+timeline bucket = 100 ms; first 1000 ms of each phase ignored
+| phase | length s | shard 0 ok/s | shard 0 failed/s | other shards ok/s |
+|---|---|---|---|---|
+| before | 3.0 | 3418 | 0 | 6996 |
+| partitioned | 5.1 | 3267 | 0 | 6590 |
+| healed | 4.5 | 3347 | 0 | 6744 |
+PHASE before shard_ok_per_s=3418 shard_failed_per_s=0 other_ok_per_s=6996
+PHASE partitioned shard_ok_per_s=3267 shard_failed_per_s=0 other_ok_per_s=6590
+PHASE healed shard_ok_per_s=3347 shard_failed_per_s=0 other_ok_per_s=6744
+matplotlib not installed; skipping plot

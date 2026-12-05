@@ -1,0 +1,10 @@
+node shard address                  role      term   leader commit   applied  lastidx  keys     locks  applied_hash     faults
+0    0     linux-075.khoury.northeastern.edu:21900 leader    1      0      17786    17786    17794    331      0      501071a10145d1e1 block=1,2
+1    0     linux-076.khoury.northeastern.edu:21901 follower  1      0      17779    17779    17782    331      0      79ff191db8ce52ed block=0
+2    0     linux-077.khoury.northeastern.edu:21902 follower  1      0      17784    17784    17786    331      0      35bbad4cbc68fe9d block=0
+3    1     linux-078.khoury.northeastern.edu:21903 leader    2      3      18179    18179    18179    337      0      a04cbcbdc2e040c5 -
+4    1     linux-079.khoury.northeastern.edu:21904 follower  2      3      18178    18178    18179    337      0      c381ff8f33cd7e1b -
+5    1     linux-080.khoury.northeastern.edu:21905 follower  2      3      18178    18178    18179    337      0      c381ff8f33cd7e1b -
+6    2     linux-081.khoury.northeastern.edu:21906 leader    1      6      17869    17869    17869    332      0      390c0d16312506c5 -
+7    2     linux-082.khoury.northeastern.edu:21907 follower  1      6      17868    17868    17869    332      0      d57ba542e2c4d995 -
+8    2     linux-083.khoury.northeastern.edu:21908 follower  1      6      17868    17868    17869    332      0      d57ba542e2c4d995 -
