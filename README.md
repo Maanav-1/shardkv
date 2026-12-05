@@ -55,6 +55,18 @@ cat results/grader/SUMMARY.md
 
 **Expected result:** every row of `SUMMARY.md` says **PASS**. Each experiment's raw data, checker output and server logs are in `results/grader/<experiment>/`. For comparison, the full results are in `results/khoury-full/SUMMARY.md` and [docs/RESULTS.md](docs/RESULTS.md).
 
+**How long it takes** (measured on Khoury, quick mode): about 6 minutes in total.
+* e1 failover 45 s, e2 replication 38 s, e3 durability 29 s
+* e4 partition 25 s, e5 linearizability 25 s, e6 duplicates 21 s
+* e7 performance 53 s, e8 scaling 85 s, e9 bank 54 s
+
+**No time for the ssh setup?** Skip steps 3–4 and run everything on the one machine you are logged in to. All 9 servers then run locally on 127.0.0.1, so no ssh is needed. It runs the same experiments and checks in about 4.5 minutes:
+```bash
+bash scripts/experiments/run_all.sh config/local.conf results/local --quick
+cat results/local/SUMMARY.md
+```
+This checks correctness only. The distributed numbers (failover times, scaling) come from the multi-machine run in step 5; those results are in `results/khoury-full/`. If step 4 cannot reach the other machines, it stops at once and prints these same two options.
+
 **Optional runs:**
 * **Full evaluation** (20 leader kills, 5 repeats per performance point, about 45 minutes): drop `--quick`.
 * **A single experiment:** `bash scripts/experiments/e4_partition.sh config/khoury.conf results/e4`.
