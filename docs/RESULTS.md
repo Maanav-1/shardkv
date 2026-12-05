@@ -78,7 +78,7 @@ Plot: `e9_bank.png`.
 
 * **Cost of a transaction:** a committed transfer takes about 3.4 ms, about 5× a single-key operation. It needs three Raft commits in sequence: prepare in every shard involved, the decision in the coordinator shard, and decide in every shard involved.
 * **Why aborts are high with few accounts:** participants never wait for a lock (no-wait locking). They vote NO immediately, which rules out deadlock but means contended keys abort often. With 10 accounts and 16 clients, most transfers conflict.
-* **What an abort costs:** it goes through the same three Raft rounds as a commit (prepare, decision, decide) but changes no data and never blocks other transactions. The client simply tries a new transaction.
+* **What an abort costs:** it goes through the same three Raft rounds as a commit (prepare, decision, decide) but changes no data. The client simply tries a new transaction.
 
 ## Observations and limitations seen in the data
 
