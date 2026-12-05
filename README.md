@@ -91,12 +91,16 @@ src/                      the system (see docs/DESIGN.md for each module)
   tools/bench.cpp         -> bin/shardkv_bench    (load generator + history recorder)
   tools/check.cpp         -> bin/shardkv_check    (offline correctness checker)
 scripts/
-  khoury_setup.sh         build + check ssh to Khoury hosts + print the config command
+  khoury_setup.sh         build + check ssh to Khoury hosts + write the cluster config (-o)
   gen_config.sh           generate a cluster config from a host list
   cluster.sh              start/stop/kill/restart/status/wipe/logs (local or over ssh)
   experiments/            e1..e9 experiment scripts + run_all.sh
   analyze/                python3 analysis (stdlib only; plots only if matplotlib exists)
-docs/                     DESIGN.md, TOOLS_SPEC.md
+docs/
+  DESIGN.md               design, assumptions, limitations
+  RESULTS.md              evaluation results on the Khoury cluster (numbers + discussion)
+  TOOLS_SPEC.md           CLI flags, history/CSV formats, checker rules
+results/khoury-full/      full cluster run: SUMMARY.md, per-experiment data and checks, plots/
 ```
 
 ## 2. Build from scratch

@@ -1,6 +1,6 @@
 # ShardKV design notes
 
-These notes describe what the code does. They are meant as raw material for the final report.
+These notes describe the design and implementation of ShardKV: its modules, protocols, assumptions and limitations.
 
 ## 1. Architecture
 
@@ -67,6 +67,7 @@ clients (shardkv_bench / shardkv_ctl / Clerk library)
 ## 5. Cross-shard transactions (2PC over Raft groups)
 
 * **Supported ops:** `TXN_GET` (read), `TXN_PUT` (write), and `TXN_ADD` (add a delta to an integer; the participant votes NO if the result would be below 0).
+* **What a `TXN_GET` sees:** the value from before the transaction, read at prepare time while the key is locked. It does not see an earlier `TXN_PUT`/`TXN_ADD` of the same key in the same transaction. `TXN_ADD` checks do account for earlier ops in the transaction.
 * **Bank transfer:** `[ADD a -x, ADD b +x]`.
 
 ### Flow
@@ -115,3 +116,16 @@ The txid is `client_id:seq`.
 * **No pre-vote:** a node rejoining after a partition with a higher term forces a new election.
 * **Coordinator availability:** 2PC blocks keys only while the coordinator shard is unavailable, since the decision is itself replicated through Raft. This is the classic 2PC blocking problem, mitigated by replicating the coordinator.
 * **Abort-on-conflict:** participants never wait for locks, so high contention (few accounts) leads to many aborts. This is measured in experiment e9.
+* **Unbounded transaction metadata:** participant records (`txns_`) and coordinator decisions (`decisions_`) are never garbage-collected. Like the log, they grow with the number of transactions.
+* **Audits lock every account:** an audit is an ordinary 2PC transaction that reads every account, so under load it rarely finds all accounts unlocked. Multi-version reads (snapshot isolation) would let read-only transactions run without locks.
+* **2PC overhead:** the coordinator sends PREPARE/DECIDE to its own shard over a TCP RPC, like any other participant, and uses one thread per involved shard per phase. Short-circuiting the local shard and reusing threads would cut latency under contention.
+
+## 9. Possible improvements (future work)
+
+These are ordered by expected impact on the measured results (see [RESULTS.md](RESULTS.md)).
+
+1. **Read-index or leader leases for `Get`:** reads would skip the log and the fsync. Today 95%-read and 50%-read workloads hit the same ~17–18k ops/s ceiling, because reads cost as much as writes.
+2. **Log compaction (snapshots) and GC of transaction records:** bounds memory, disk and restart time.
+3. **Snapshot reads (MVCC) for read-only transactions:** audits would no longer conflict with transfers.
+4. **Pipelined AppendEntries** (several batches in flight per follower): would raise single-shard throughput.
+5. **Several load-generator machines:** a single 4-core driver runs every client, which partly explains the 2.29× (rather than 3×) speed-up with 3 shards.

@@ -39,7 +39,7 @@ Workloads (`--workload`):
    `R <client> <invoke_us> <complete_us> <value> ok|fail` (missing key reads as 0)
 3. `append` — `--keys K` (default 5) keys `app-<i>`. Each client appends unique tokens `c<client>.<n>;` to random keys. History: `A <client> <key> <token> ok|fail`. After the duration, reads every key (retrying up to 60 s) and writes `F <key> <value>` (value may be empty).
 4. `durability-write` — client c owns keys `dur-<c>-<j>` for j < `--keys` (default 20 per client); writes values `v<c>.<n>` (n increasing) round-robin over its keys. History: `W <client> <key> <value> ok|fail` in issue order.
-5. `durability-read` — `--history H`: reads every key that appears in H (retry up to 60 s) and appends `F <key> <value>` or `F <key> <MISSING>` lines to H.
+5. `durability-read` — `--history H`: reads every key that appears in H (retry up to 60 s) and appends `F <key> <value>` or `F <key> MISSING` lines to H.
 6. `bank` — `--accounts N` (1000), `--initial X` (100). Before the run, sets `acct-<i>` = X for all i (plain Puts). Clients run transfers: two distinct random accounts, amount 1..20, as a txn `[ADD from -amt, ADD to +amt]`. Every `--audit-every-ms` (default 2000) client 0 runs an audit instead: one txn with TXN_GET of every account (retry until it commits, up to 30 s) and logs the sum. After the duration a final audit is done the same way. History: `INIT <accounts> <initial>`, `AUDIT <total>`, `AUDIT_FAIL`, `FINAL <total>`. Summary CSV columns:
    `label,workload,shards,clients,accounts,duration_s,committed,aborted,timeouts,abort_rate,commit_throughput,lat_p50_ms,lat_p99_ms,cross_shard_frac`
 
